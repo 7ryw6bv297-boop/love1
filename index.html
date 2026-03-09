@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浪漫表白</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .container {
+            text-align: center;
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+        }
+        
+        /* 大型爱心图形 */
+        .big-heart {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        .big-heart::before,
+        .big-heart::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 240px;
+            background: #ff4757;
+            border-radius: 150px 150px 0 0;
+        }
+        
+        .big-heart::before {
+            left: 150px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+        
+        .big-heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+        
+        .big-heart:hover {
+            transform: scale(1.05);
+        }
+        
+        /* 消息文字 */
+        .message {
+            font-size: 60px;
+            color: white;
+            font-weight: bold;
+            margin-top: 20px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        /* 小爱心 */
+        .small-heart {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff4757;
+            border-radius: 50% 50% 0 0;
+            pointer-events: none;
+            animation: float 6s ease-out forwards;
+        }
+        
+        .small-heart::before,
+        .small-heart::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 24px;
+            background: inherit;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .small-heart::before {
+            left: 15px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+        
+        .small-heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+        
+        /* 脉冲动画 */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        /* 漂浮动画 */
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .big-heart {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .big-heart::before,
+            .big-heart::after {
+                width: 125px;
+                height: 200px;
+                border-radius: 125px 125px 0 0;
+            }
+            
+            .big-heart::before {
+                left: 125px;
+            }
+            
+            .message {
+                font-size: 50px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .big-heart {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .big-heart::before,
+            .big-heart::after {
+                width: 100px;
+                height: 160px;
+                border-radius: 100px 100px 0 0;
+            }
+            
+            .big-heart::before {
+                left: 100px;
+            }
+            
+            .message {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="big-heart" id="bigHeart"></div>
+        <div class="message" id="message">我爱你</div>
+    </div>
+    
+    <script>
+        // 页面加载完成后执行
+        window.addEventListener('DOMContentLoaded', function() {
+            // 3秒后自动触发炸裂效果
+            setTimeout(function() {
+                explode();
+            }, 3000);
+        });
+        
+        function explode() {
+            // 隐藏大爱心
+            const bigHeart = document.getElementById('bigHeart');
+            bigHeart.style.animation = 'none';
+            bigHeart.style.transform = 'scale(0)';
+            bigHeart.style.transition = 'transform 0.5s ease';
+            
+            // 显示消息
+            const message = document.getElementById('message');
+            message.style.opacity = '1';
+            message.style.transform = 'scale(1)';
+            
+            // 创建50-100个小爱心
+            const heartCount = Math.floor(Math.random() * 51) + 50; // 50-100个
+            for (let i = 0; i < heartCount; i++) {
+                createSmallHeart();
+            }
+        }
+        
+        function createSmallHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'small-heart';
+            
+            // 获取大爱心的位置
+            const bigHeart = document.getElementById('bigHeart');
+            const bigHeartRect = bigHeart.getBoundingClientRect();
+            const centerX = bigHeartRect.left + bigHeartRect.width / 2;
+            const centerY = bigHeartRect.top + bigHeartRect.height / 2;
+            
+            // 随机位置（从大爱心中心向外扩散）
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 50;
+            const x = centerX + Math.cos(angle) * distance - 15; // 15是小爱心宽度的一半
+            const y = centerY + Math.sin(angle) * distance - 15; // 15是小爱心高度的一半
+            
+            // 随机大小（10-50像素）
+            const size = Math.random() * 40 + 10;
+            
+            // 随机飘动画持续时间（5-8秒）
+            const duration = Math.random() * 3 + 5;
+            
+            // 随机旋转角度
+            const rotation = Math.random() * 360;
+            
+            // 随机颜色
+            const colors = ['#ff4757', '#ff6b81', '#ff3737', '#ff5252'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            // 设置样式
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+            heart.style.animationDuration = duration + 's';
+            heart.style.backgroundColor = color;
+            heart.style.transform = `rotate(${rotation}deg)`;
+            
+            // 调整伪元素大小
+            heart.style.setProperty('--size', size + 'px');
+            
+            // 添加到页面
+            document.body.appendChild(heart);
+            
+            // 动画结束后移除
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+    </script>
+</body>
+</html>
